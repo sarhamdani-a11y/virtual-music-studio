@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Instrumora (working name)
 
-## Getting Started
+Browser-based virtual instruments and online music studio. Play, learn, create and record music without installing software.
 
-First, run the development server:
+> **Status:** Phase 1 (foundation) complete locally. No instruments are playable yet; they ship in Phase 2.
+> See [PROJECT_STATUS.md](PROJECT_STATUS.md). The brand name is a working name pending approval ([naming](docs/phase-0/naming.md)).
+
+## Stack
+
+Next.js 16 (App Router, Cache Components) · React 19 · TypeScript (strict) · Tailwind CSS 4 · Supabase (Postgres + RLS, Auth) · Vercel (hosting) · Cloudflare (DNS, CDN, R2 for samples) · Paddle (payments, Phase 3).
+
+## Quick start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local   # fill in Supabase values, or leave them empty: public pages still work
+npm install
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Without Supabase variables the app runs, and account pages show "Accounts are not available yet in this environment".
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command                                                       | What it does                                                                    |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `npm run dev`                                                 | Development server                                                              |
+| `npm run build` / `npm start`                                 | Production build and server                                                     |
+| `npm run lint` / `npm run typecheck` / `npm run format:check` | Static checks                                                                   |
+| `npm test`                                                    | Unit tests (Vitest)                                                             |
+| `npm run test:db`                                             | RLS and schema tests against a throwaway Postgres database                      |
+| `npm run test:e2e`                                            | Playwright smoke tests against the production build (run `npm run build` first) |
+| `npm run check:secrets`                                       | Fails if server-only secrets appear in client bundles                           |
 
-## Learn More
+## Documentation
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[ARCHITECTURE](ARCHITECTURE.md) · [SECURITY](SECURITY.md) · [TESTING](TESTING.md) · [ENVIRONMENT](ENVIRONMENT.md) · [DEPLOYMENT](DEPLOYMENT.md) · [ROADMAP](ROADMAP.md) · [PROJECT_STATUS](PROJECT_STATUS.md) · Phase 0: [naming](docs/phase-0/naming.md), [audio assets](docs/phase-0/audio-assets.md), [keyword map](docs/phase-0/keyword-map.md)
