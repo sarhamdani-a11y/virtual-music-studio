@@ -8,8 +8,10 @@ export interface ShortcutRow {
 }
 
 export interface InstrumentGuide {
-  id: "piano" | "guitar" | "drums" | "flute" | "violin" | "harmonium";
+  id: string;
   h1: string;
+  /** Heading for the steps section; defaults to "How to play the <h1>". */
+  howToHeading?: string;
   lead: string;
   howTo: string[];
   shortcuts: ShortcutRow[];
@@ -26,7 +28,7 @@ const KEYBOARD_ROWS: ShortcutRow[] = [
 const SOUND_NOTE =
   "The sound is generated live in your browser by our own synthesis code, not from recordings, so it starts instantly and works offline once the page has loaded.";
 
-export const INSTRUMENT_GUIDES: Record<InstrumentGuide["id"], InstrumentGuide> = {
+export const INSTRUMENT_GUIDES = {
   piano: {
     id: "piano",
     h1: "Virtual piano",
@@ -176,4 +178,4 @@ export const INSTRUMENT_GUIDES: Record<InstrumentGuide["id"], InstrumentGuide> =
       },
     ],
   },
-};
+} satisfies Record<string, InstrumentGuide>;
