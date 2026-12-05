@@ -27,7 +27,23 @@ Browser ── public pages (static) ── Cloudflare edge ── Vercel (Next.
 | `supabase/migrations/`                | Schema, RLS policies, functions.                                                                    |
 | `tests/unit`, `tests/db`, `tests/e2e` | Unit, database (RLS) and browser tests.                                                             |
 
-Planned modules (not yet present): `packages/audio-engine` and `src/instruments/*` (Phase 2), `src/lib/billing` with a provider interface and Paddle adapter, `src/lib/entitlements` (Phase 3).
+Planned modules (not yet present): `src/lib/billing` with a provider interface and Paddle adapter, `src/lib/entitlements` (Phase 3).
+
+## Audio engine (Phase 2)
+
+`src/lib/audio/`:
+
+| Module         | Role                                                                                                                                                                                                                                                                                                                                                 |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `engine.ts`    | One `AudioContext` per page, created on the first user gesture. Bus: instruments → dry + convolution reverb → master gain → limiter → speakers, with an analyser for the level meter. Sets `navigator.audioSession.type = "playback"` on iOS 17+ so the silent switch does not mute it.                                                              |
+| `render/*.ts`  | Pure functions that render sounds into `Float32Array`s: additive piano with inharmonicity and hammer noise, Karplus-Strong guitar, synthesised drums. Deterministic and unit-tested for pitch in Node.                                                                                                                                               |
+| `spectra.ts`   | Pitch-dependent harmonic spectra (flute, violin body resonances, harmonium reed formants) used as `PeriodicWave`s.                                                                                                                                                                                                                                   |
+| `instruments/` | `VoicePool` (held notes, sustain pedal, polyphony limit, voice stealing), `SampledInstrument` (buffer playback with repitching from the nearest root: the same path recorded samples will use), `SustainedInstrument` (oscillators, envelope, vibrato, breath/bow noise), `Guitar` (per-string voices, strums), `DrumKit` (one-shots, hi-hat choke). |
+| `input/`       | Computer-keyboard map by `KeyboardEvent.code` (layout independent) and Web MIDI (note on/off, velocity, CC64 sustain, hot-plug).                                                                                                                                                                                                                     |
+
+UI: `src/components/instruments/` (shared toolbar, meter, keyboard, guitar and drum players, `InstrumentPage` layout). Content for guides is in `src/content/instruments.ts`; the sound-source register shown on `/audio-licensing` is `src/config/audio-assets.ts`.
+
+Why synthesis first: the shortlisted CC0 sample sources could not be downloaded from the build environment, and no sample storage (R2) exists yet. Synthesis has no licensing risk, no download before playing and works offline. Recorded samples can replace a renderer later without changing the instruments, by loading buffers into `SampledInstrument`.
 
 ## Key decisions
 
