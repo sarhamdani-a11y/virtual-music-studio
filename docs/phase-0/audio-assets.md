@@ -18,6 +18,10 @@ Rules: prefer CC0 / public domain; CC BY is acceptable with attribution on `/aud
 
 Reference: the [tonejs-instruments](https://github.com/nbrosowsky/tonejs-instruments) project packages several of these (piano, violin, flute from VSCO 2; guitar from Iowa; harmonium from Freesound 330410) and states its samples as CC-BY 3.0. We will take samples from the **original sources** above, not from that repackaging, so the original (more permissive) licence applies.
 
+## Phase 2 outcome (2026-12-05)
+
+None of the sources above could be downloaded from the build environment (network blocked), and no R2 bucket exists yet. All six MVP instruments therefore ship with sounds synthesised by our own code (register: `src/config/audio-assets.ts`, shown on `/audio-licensing`). This shortlist stays valid for a later upgrade to recorded samples.
+
 ## Open
 
 - Listen-test each set for quality, noise and tuning before committing (Phase 2 start).

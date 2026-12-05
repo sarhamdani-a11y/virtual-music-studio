@@ -55,7 +55,7 @@ test.describe("public pages", () => {
   });
 
   test("returns a real 404 for unknown pages", async ({ page }) => {
-    const response = await page.goto("/virtual-piano");
+    const response = await page.goto("/this-page-does-not-exist");
     expect(response?.status()).toBe(404);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Page not found");
   });

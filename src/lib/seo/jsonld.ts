@@ -50,6 +50,31 @@ export function breadcrumbJsonLd(crumbs: readonly Crumb[]): JsonLd {
   };
 }
 
+/** A free browser instrument or tool. No ratings or offers are claimed. */
+export function webApplicationJsonLd({
+  name,
+  path,
+  description,
+}: {
+  name: string;
+  path: string;
+  description: string;
+}): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name,
+    url: absoluteUrl(path),
+    description,
+    applicationCategory: "MultimediaApplication",
+    operatingSystem: "Any (web browser)",
+    browserRequirements: "Requires JavaScript and the Web Audio API",
+    isAccessibleForFree: true,
+    inLanguage: "en",
+    publisher: { "@id": `${absoluteUrl("/")}#organization` },
+  };
+}
+
 /**
  * Serialises JSON-LD for a <script type="application/ld+json"> tag.
  * Escapes characters that could close the script element or start an HTML
