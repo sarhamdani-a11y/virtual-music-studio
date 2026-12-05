@@ -2,7 +2,7 @@
 
 _Last updated: 2026-12-05_
 
-**Current phase:** 2 complete in code: instruments merged (PR 2); tools (metronome, tuner, chord finder, scale finder) in review (PR 3). Next: real-device and listening tests, then Phase 3 (recording, cloud saves, Pro billing).
+**Current phase:** 2 complete in code: instruments merged (PR 2); tools (metronome, tuner, chord finder, scale finder) in review (PR 9). Next: real-device and listening tests, then Phase 3 (recording, cloud saves, Pro billing).
 
 ## Done
 
@@ -18,7 +18,7 @@ _Last updated: 2026-12-05_
 
 ## Blocked on owner
 
-1. Review and merge PR 3 (tools).
+1. Review and merge PR 9 (tools).
 2. Create a Supabase project (Free) and share the URL and publishable key (not the secret key) so auth can be tested end to end.
 3. Choose the brand name from the shortlist.
 4. Apply to Paddle (needs the seller-of-record details: sole proprietor or company, and payout account).
