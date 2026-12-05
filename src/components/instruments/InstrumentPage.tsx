@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { instruments } from "@/config/catalog";
+import { instruments, type CatalogItem } from "@/config/catalog";
 import { getRoute } from "@/config/routes";
 import type { InstrumentGuide } from "@/content/instruments";
 import { webApplicationJsonLd } from "@/lib/seo/jsonld";
@@ -16,23 +16,23 @@ export function InstrumentPage({
   guide,
   path,
   player,
+  parent = { name: "Instruments", path: "/instruments" },
+  relatedItems = instruments,
+  relatedHeading = "More instruments",
 }: {
   guide: InstrumentGuide;
   path: `/${string}`;
   player: ReactNode;
+  parent?: { name: string; path: string };
+  relatedItems?: readonly CatalogItem[];
+  relatedHeading?: string;
 }) {
   const route = getRoute(path);
-  const related = instruments.filter((i) => i.status === "live" && i.path !== path);
+  const related = relatedItems.filter((i) => i.status === "live" && i.path !== path);
 
   return (
     <Container>
-      <Breadcrumbs
-        crumbs={[
-          { name: "Home", path: "/" },
-          { name: "Instruments", path: "/instruments" },
-          { name: guide.h1, path },
-        ]}
-      />
+      <Breadcrumbs crumbs={[{ name: "Home", path: "/" }, parent, { name: guide.h1, path }]} />
       <JsonLdScript data={webApplicationJsonLd({ name: guide.h1, path, description: route.description })} />
       <header className="pt-8 pb-6">
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{guide.h1}</h1>
@@ -45,7 +45,7 @@ export function InstrumentPage({
         <div className="space-y-10">
           <section aria-labelledby="how-to">
             <h2 id="how-to" className="text-2xl font-semibold tracking-tight">
-              How to play the {guide.h1.toLowerCase()}
+              {guide.howToHeading ?? `How to play the ${guide.h1.toLowerCase()}`}
             </h2>
             <ol className="mt-4 list-decimal space-y-2 pl-5">
               {guide.howTo.map((step) => (
@@ -117,7 +117,7 @@ export function InstrumentPage({
           </section>
           <nav aria-labelledby="related">
             <h2 id="related" className="text-lg font-semibold">
-              More instruments
+              {relatedHeading}
             </h2>
             <ul className="mt-3 space-y-2 text-sm">
               {related.map((item) => (

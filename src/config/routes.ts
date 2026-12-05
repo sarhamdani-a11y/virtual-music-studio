@@ -133,6 +133,55 @@ export const routes: readonly SiteRoute[] = [
     primaryIntent: "online harmonium",
     phase: 2,
   },
+  // Tool pages (Phase 2). Paths must match src/config/catalog.ts.
+  {
+    path: "/online-metronome",
+    label: "Metronome",
+    title: "Online metronome with tap tempo and time signatures",
+    description:
+      "Free online metronome from 20 to 300 BPM with accents, time signatures from 2/4 to 12/8, subdivisions and tap tempo. Sample-accurate timing.",
+    section: "tools",
+    status: "live",
+    indexable: true,
+    primaryIntent: "online metronome",
+    phase: 2,
+  },
+  {
+    path: "/guitar-tuner",
+    label: "Guitar tuner",
+    title: "Guitar tuner online with microphone",
+    description:
+      "Tune your guitar online with your microphone, or by ear with reference notes for standard tuning E A D G B E. Free, nothing is recorded.",
+    section: "tools",
+    status: "live",
+    indexable: true,
+    primaryIntent: "guitar tuner online",
+    phase: 2,
+  },
+  {
+    path: "/piano-chord-finder",
+    label: "Piano chord finder",
+    title: "Piano chord finder: see and hear any chord",
+    description:
+      "Find any piano chord: 18 chord types on all 12 roots, with correctly spelled notes, formulas and inversions, shown on a keyboard and played aloud.",
+    section: "tools",
+    status: "live",
+    indexable: true,
+    primaryIntent: "piano chord finder",
+    phase: 2,
+  },
+  {
+    path: "/music-scales",
+    label: "Scale finder",
+    title: "Music scale finder: notes of every scale",
+    description:
+      "Find the notes of any music scale on any root: major, minor, pentatonic, blues and the seven modes, on a piano keyboard with audio.",
+    section: "tools",
+    status: "live",
+    indexable: true,
+    primaryIntent: "music scale finder",
+    phase: 2,
+  },
   {
     path: "/music-studio",
     label: "Music Studio",

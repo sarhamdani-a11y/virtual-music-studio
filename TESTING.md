@@ -43,12 +43,22 @@ Lighthouse on localhost excludes real network latency; re-measure on the deploye
 | Lighthouse (mobile, localhost)             | `/virtual-piano` 99/100/100, `/virtual-guitar` 100/100/100, `/virtual-drums` 100/100/100 (performance/accessibility/best practices)                                                                                                                                                                                                                            |
 | Secret exposure check                      | Pass                                                                                                                                                                                                                                                                                                                                                           |
 
-Seen once: a React hydration error (#418) on `/supported-devices` in mobile emulation; 130 repeated runs of every page did not reproduce it. Watching for it in CI.
+Known intermittent issue: a React hydration error (#418) appears on a static page in roughly 1 of 200 page loads under parallel test load (seen on `/supported-devices`, `/audio-licensing`, `/instruments`, desktop and mobile). Not yet root-caused; it does not reproduce on rerun and CI retries once. Tracked in PROJECT_STATUS.md.
 
 ### Not yet tested (Phase 2)
 
 - Listening quality by a human (synthesised sounds are verified for pitch and level, not for musical taste).
 - Firefox, Safari, iOS Safari, Android Chrome on real devices; real MIDI hardware; Bluetooth latency; 30-minute memory soak; measured output latency.
+
+## Phase 2 tools results (2026-12-05, local container)
+
+| Check              | Result                                                                                                                                                                                                                                                                                              |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Unit tests         | 101/101 pass. New: chord and scale spelling on all 14 roots (e.g. F major has B♭, C dim7 has B𝄫), inversions, metronome bar patterns and tap tempo, tuner note/cents reading, open-string detection from a plucked-string model within 3 cents                                                      |
+| E2E                | 98 pass, 13 skipped by design. New: metronome lights every beat of a 3/4 bar and makes sound; tap tempo; tuner hears a 110 Hz fake-microphone tone as A2 "in tune"; reference tones; chord finder spells E♭m7 and lights 4 keys; scale finder spells F major and A minor pentatonic; all play sound |
+| Database/RLS tests | 27/27 pass                                                                                                                                                                                                                                                                                          |
+
+The tuner E2E uses Chromium's fake microphone fed by a generated WAV (`tests/e2e/fixtures/fake-microphone.ts`). A real guitar through a real microphone is not yet tested. Lighthouse was not re-run for the tool pages.
 
 ## Phase 2 audio matrix (target)
 

@@ -2,7 +2,7 @@
 
 _Last updated: 2026-12-05_
 
-**Current phase:** 2 (audio engine and MVP instruments) implemented and passing locally, in review. Phase 1 is in review in PR 1 (CI green). Next: the four tools (metronome, tuner, chord finder, scale finder), then Phase 3.
+**Current phase:** 2 complete in code: instruments merged (PR 2); tools (metronome, tuner, chord finder, scale finder) in review (PR 9). Next: real-device and listening tests, then Phase 3 (recording, cloud saves, Pro billing).
 
 ## Done
 
@@ -13,18 +13,19 @@ _Last updated: 2026-12-05_
 
 ## Phase 2 still to do
 
-- Tools: metronome, guitar tuner, piano chord finder, scale finder (catalogue entries stay "planned" until built).
 - Listening test of every instrument by the owner, and real-device tests (Firefox, Safari, iPhone, Android).
 - Optional: replace synthesised piano with CC0 recorded samples once R2 exists and the files can be downloaded.
 
 ## Blocked on owner
 
-1. Merge PR 1 (foundation), then PR 2 (Phase 2).
+1. Review and merge PR 9 (tools).
 2. Create a Supabase project (Free) and share the URL and publishable key (not the secret key) so auth can be tested end to end.
 3. Choose the brand name from the shortlist.
 4. Apply to Paddle (needs the seller-of-record details: sole proprietor or company, and payout account).
 
 ## Known issues
+
+- Intermittent React hydration error #418 on static pages (about 1 in 200 loads in tests); not yet root-caused. See TESTING.md.
 
 - See SECURITY.md gaps G-1 to G-5.
 - Brand name "Instrumora" is a working name.
