@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from "react";
 import { getAudioEngine } from "@/lib/audio/engine";
 import { OutputMeter } from "./OutputMeter";
+import { RecorderControls } from "./RecorderControls";
 import { useEngineState, useHydrated } from "./useAudioEngine";
 
 const STATE_TEXT = {
@@ -13,8 +14,8 @@ const STATE_TEXT = {
   error: "Audio could not start on this device.",
 } as const;
 
-/** Shared controls: volume, reverb, level meter, audio status and instrument-specific extras. */
-export function InstrumentToolbar({ children }: { children?: ReactNode }) {
+/** Shared controls: volume, reverb, level meter, recorder (when `recordAs` is set), audio status and extras. */
+export function InstrumentToolbar({ children, recordAs }: { children?: ReactNode; recordAs?: string }) {
   const engine = getAudioEngine();
   const state = useEngineState();
   const hydrated = useHydrated();
@@ -57,6 +58,7 @@ export function InstrumentToolbar({ children }: { children?: ReactNode }) {
       </label>
       {children}
       <OutputMeter />
+      {recordAs ? <RecorderControls instrument={recordAs} /> : null}
       <p
         role="status"
         data-testid="audio-status"

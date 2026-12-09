@@ -14,3 +14,7 @@
 | `TEST_DATABASE_ADMIN_URL`                 | No      | Tests        | Superuser URL used by `npm run test:db`                                                     |
 
 Set production values in the Vercel dashboard (Production and Preview separately). Keep `.env.local` out of Git (already ignored). See `.env.example`.
+
+## Project values (not secret)
+
+- Supabase project URL: `https://lveykksiqjwxbkrwwqcc.supabase.co` (created 2026-12-05). The publishable key is set in Vercel, not committed. Never commit or share the secret key or database password.

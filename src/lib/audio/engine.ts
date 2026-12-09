@@ -87,6 +87,11 @@ export class AudioEngine {
     return this.nodes.input;
   }
 
+  /** Final output (after limiter), for recording. Null before ensure(). */
+  get output(): AudioNode | null {
+    return this.nodes?.limiter ?? null;
+  }
+
   get analyser(): AnalyserNode | null {
     return this.nodes?.analyser ?? null;
   }

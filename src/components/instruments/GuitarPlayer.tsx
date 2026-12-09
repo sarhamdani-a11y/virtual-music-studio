@@ -103,7 +103,7 @@ export function GuitarPlayer() {
 
   return (
     <section aria-label="Guitar player" className="space-y-4">
-      <InstrumentToolbar>
+      <InstrumentToolbar recordAs="guitar">
         <button
           type="button"
           onClick={() => getGuitar()?.mute()}

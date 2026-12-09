@@ -60,6 +60,16 @@ Known intermittent issue: a React hydration error (#418) appears on a static pag
 
 The tuner E2E uses Chromium's fake microphone fed by a generated WAV (`tests/e2e/fixtures/fake-microphone.ts`). A real guitar through a real microphone is not yet tested. Lighthouse was not re-run for the tool pages.
 
+## Phase 3 recorder results (2026-12-09, local container)
+
+| Check              | Result                                                                                                                                                                                                        |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Unit tests         | 104/104 pass. New: WAV header, sample round-trip, clipping, invalid input                                                                                                                                     |
+| E2E                | 105 pass, 13 skipped by design. New (desktop and mobile emulation): piano and drum recordings are downloaded, decoded and contain sound (peak > 0.05, stereo, plausible length); discarding a take removes it |
+| Database/RLS tests | 27/27 pass                                                                                                                                                                                                    |
+
+Not tested: Safari and Firefox (AudioWorklet support is expected but unverified), recordings near the 10-minute limit, memory use on low-end phones.
+
 ## Phase 2 audio matrix (target)
 
 Per instrument on Chrome, Edge, Firefox, Safari, iOS Safari, Android Chrome: keyboard/pointer/touch input, 20 rapid repeats without clicks, max polyphony without clipping, release and sustain, load-failure retry, 30-minute memory soak, no sample download before interaction, measured output latency.

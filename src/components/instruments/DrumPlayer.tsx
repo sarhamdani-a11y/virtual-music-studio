@@ -56,7 +56,7 @@ export function DrumPlayer() {
 
   return (
     <section aria-label="Drum kit player" className="space-y-4">
-      <InstrumentToolbar>
+      <InstrumentToolbar recordAs="drums">
         <MidiConnect
           handlers={{
             noteOn: (note, velocity) => {
