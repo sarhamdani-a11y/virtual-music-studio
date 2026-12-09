@@ -193,7 +193,7 @@ export function KeyboardInstrumentPlayer({ instrument: id }: { instrument: Keybo
 
   return (
     <section aria-label={`${spec.id} player`} className="space-y-3" onPointerEnter={prewarm} onFocus={prewarm}>
-      <InstrumentToolbar>
+      <InstrumentToolbar recordAs={spec.id}>
         <label className="flex items-center gap-2">
           <span>Labels</span>
           <select

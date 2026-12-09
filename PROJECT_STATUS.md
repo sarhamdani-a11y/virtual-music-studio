@@ -11,6 +11,12 @@ _Last updated: 2026-12-05_
 
 - Phase 2: audio engine; piano (88 keys, sustain, velocity), guitar (10 chords, strums, fretboard), drums (10 pads), flute, violin, harmonium (sargam, any Sa, drone); computer keyboard, multi-touch and Web MIDI input; instrument pages with guides and WebApplication JSON-LD; `/supported-devices`; `/audio-licensing`. All sounds synthesised by our own code (see ARCHITECTURE.md).
 
+## Phase 3 progress
+
+- Recorder (PR for branch `phase-3-recorder`): Record, play back, Discard and Download WAV on all six instruments. Captures the master output in the browser through an AudioWorklet; nothing is uploaded. Limit 10 minutes per take.
+- Supabase project created (URL in ENVIRONMENT.md); owner to run the setup SQL, update email templates and connect Vercel.
+- Still to do: cloud saves with quotas, Paddle sandbox, entitlements, account deletion/export, CAPTCHA.
+
 ## Phase 2 still to do
 
 - Listening test of every instrument by the owner, and real-device tests (Firefox, Safari, iPhone, Android).
